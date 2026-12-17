@@ -5,7 +5,7 @@ Description=BazziteAutoUpdater - programme le démarrage automatique à chaque e
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/bin/true
-ExecStop=/usr/local/bin/bazzite-autoupdater-job set-wake
+ExecStop=/var/usrlocal/bin/bazzite-autoupdater-job set-wake
 
 [Install]
 WantedBy=multi-user.target

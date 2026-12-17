@@ -5,6 +5,6 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/bazzite-autoupdater-job update
+ExecStart=/var/usrlocal/bin/bazzite-autoupdater-job update
 TimeoutStartSec=4h
 SELinuxContext=system_u:unconfined_r:unconfined_t:s0

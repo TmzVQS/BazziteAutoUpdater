@@ -22,9 +22,9 @@ firmware-auto)
     fi
     exit 0 ;;
 check-firmware)
-    exec /usr/local/bin/bazzite-autoupdater-job check-firmware ;;
+    exec /var/usrlocal/bin/bazzite-autoupdater-job check-firmware ;;
 test-wake)
-    exec /usr/local/bin/bazzite-autoupdater-job test-wake ;;
+    exec /var/usrlocal/bin/bazzite-autoupdater-job test-wake ;;
 set)
     if [ "${2:-}" = "boot" ]; then
         value=${3:-}

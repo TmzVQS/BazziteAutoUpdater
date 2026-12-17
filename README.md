@@ -68,8 +68,8 @@ Après une mise à jour du pilote graphique, Steam recompile les shaders de tous
 
 | Fichier installé | Rôle |
 |---|---|
-| `/usr/local/bin/bazzite-autoupdater-job` | Exécute les tâches (root) : `update`, `poweroff`, `check-firmware`, `set-wake`, `test-wake` |
-| `/usr/local/bin/bazzite-autoupdater-helper` | Appelé par l'interface via `pkexec` : écrit les minuteurs et les réglages |
+| `/var/usrlocal/bin/bazzite-autoupdater-job` | Exécute les tâches (root) : `update`, `poweroff`, `check-firmware`, `set-wake`, `test-wake` |
+| `/var/usrlocal/bin/bazzite-autoupdater-helper` | Appelé par l'interface via `pkexec` : écrit les minuteurs et les réglages |
 | `/etc/systemd/system/bazzite-autoupdater-{update,poweroff}.{service,timer}` | Services et minuteurs systemd |
 | `/etc/polkit-1/rules.d/49-bazzite-autoupdater.rules` | Autorise le groupe `wheel` à lancer `bazzite-autoupdater-helper` sans mot de passe |
 | `/etc/systemd/system/bazzite-autoupdater-wake.service` | Programme le démarrage automatique à chaque extinction |

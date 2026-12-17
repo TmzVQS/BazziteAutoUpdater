@@ -15,11 +15,14 @@ else
     printf 'AUTOUPDATER_USER=%s\nFIRMWARE_UPDATE=no\nBOOT_TIME=\n' "$ME" | sudo tee "$CONF" >/dev/null
 fi
 sudo chmod 644 "$CONF"
-sudo install -m 755 -o root -g root root/bazzite-autoupdater-job root/bazzite-autoupdater-helper /usr/local/bin/
+# /var/usrlocal/bin = vrai dossier de /usr/local sur Bazzite : une extension système
+# (systemd-sysext, ex. easyanticheat_eos) peut recouvrir /usr/local et masquer nos scripts.
+sudo install -d -m 755 /var/usrlocal/bin
+sudo install -m 755 -o root -g root root/bazzite-autoupdater-job root/bazzite-autoupdater-helper /var/usrlocal/bin/
 sudo install -m 644 -o root -g root systemd/bazzite-autoupdater-update.service systemd/bazzite-autoupdater-poweroff.service systemd/bazzite-autoupdater-wake.service /etc/systemd/system/
 sudo install -m 644 -o root -g root root/49-bazzite-autoupdater.rules /etc/polkit-1/rules.d/
 sudo touch /var/log/bazzite-autoupdater.log && sudo chmod 644 /var/log/bazzite-autoupdater.log
-sudo restorecon -R /usr/local/bin/bazzite-autoupdater-* /etc/systemd/system/bazzite-autoupdater-* /etc/polkit-1/rules.d/49-bazzite-autoupdater.rules 2>/dev/null || true
+sudo restorecon -R /var/usrlocal/bin/bazzite-autoupdater-* /etc/systemd/system/bazzite-autoupdater-* /etc/polkit-1/rules.d/49-bazzite-autoupdater.rules 2>/dev/null || true
 sudo systemctl daemon-reload
 sudo systemctl enable --now bazzite-autoupdater-wake.service
 
